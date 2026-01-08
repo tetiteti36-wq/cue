@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>育つ会とおわ - CUE | 十和の新しい公共ものがたり</title>
+    <meta name="description" content="高知県四万十町十和地域の新しい交流拠点「CUE（キュー）」。旧小鳩保育所を活用した、図書室・公園・コワーキングスペース機能を備えた施設です。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* =========================================
+           1. VARIABLES & RESET
+           ========================================= */
+        :root {
+            --color-bg-main: #fcf9f2;    /* Soft cream */
+            --color-bg-white: #ffffff;
+            --color-bg-accent: #fffbf0;  /* Light beige */
+            --color-primary: #5d4037;    /* Dark brown (Text/Headings) */
+            --color-secondary: #8d6e63;  /* Light brown */
+            --color-accent-orange: #ffa726;
+            --color-accent-green: #66bb6a;
+            --color-text-body: #4a4a4a;
+            
+            --font-heading: 'Zen Maru Gothic', sans-serif;
+            --font-body: 'Noto Sans JP', sans-serif;
+            
+            --container-width: 1100px;
+            --header-height: 70px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text-body);
+            background-color: var(--color-bg-main);
+            line-height: 1.8;
+            font-feature-settings: "palt";
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: opacity 0.3s;
+        }
+
+        a:hover {
+            opacity: 0.7;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            vertical-align: bottom;
+        }
+
+        /* =========================================
+           2. UTILITIES
+           ========================================= */
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .text-center { text-align: center; }
+        
+        h2.section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        h2.section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--color-accent-orange);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .subtitle {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        /* =========================================
+           3. HEADER (Sticky Navigation)
+           ========================================= */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background-color: rgba(252, 249, 242, 0.95);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--color-primary);
+        }
+
+        .logo span { color: var(--color-accent-orange); }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .main-nav a {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--color-primary);
+            position: relative;
+        }
+
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--color-accent-orange);
+            transition: width 0.3s;
+        }
+
+        .main-nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu Button (Hidden on Desktop) */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            cursor: pointer;
+        }
+
+        /* =========================================
+           4. HERO SECTION
+           ========================================= */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            position: relative;
+            /* 修正: linear-gradient（白い幕）を削除し、画像のみの指定にしました */
+            background-image: url('tosho.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding-top: calc(var(--header-height) + 15vh);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+        }
+
+        /* 新規追加: テキストグループの背景設定 */
+        .hero-text-bg {
+            background-color: rgba(255, 255, 255, 0.85); /* 少し透けた白 */
+            padding: 40px 60px; /* 文字周りの余白 */
+            border-radius: 50px; /* 角を丸くして長丸にする */
+            display: inline-block; /* 中身の幅に合わせる */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15); /* 軽く影をつけて浮かせる */
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--color-accent-orange);
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+            font-weight: bold;
+            /* 白背景になったので影は削除 */
+            text-shadow: none;
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 5rem;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+            line-height: 1;
+            /* 白背景になったので影は削除 */
+            text-shadow: none;
+        }
+
+        .hero-org {
+            /* 個別の白背景指定を削除し、グループのデザインに統合 */
+            display: block;
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+            box-shadow: none;
+            color: var(--color-secondary);
+            font-weight: bold;
+            margin-bottom: 0;
+            font-size: 1.2rem;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: var(--color-secondary);
+            font-size: 0.9rem;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+            40% {transform: translateX(-50%) translateY(-10px);}
+            60% {transform: translateX(-50%) translateY(-5px);}
+        }
+
+        /* =========================================
+           5. CONTENT SECTIONS
+           ========================================= */
+        
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        /* Images */
+        .rounded-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .rounded-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Cards (Vision, Problem, etc) */
+        .card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: var(--color-accent-orange);
+            margin-bottom: 1.5rem;
+        }
+
+        .bg-white { background-color: var(--color-bg-white); }
+        
+        /* Lists */
+        .check-list {
+            list-style: none;
+        }
+        
+        .check-list li {
+            position: relative;
+            padding-left: 2em;
+            margin-bottom: 1em;
+            font-size: 1.1rem;
+        }
+
+        .check-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--color-accent-green);
+            position: absolute;
+            left: 0;
+            top: 2px;
+        }
+
+        /* Section Specific: CUE Intro */
+        #cue-intro {
+            background-color: var(--color-primary);
+            color: #fff;
+            text-align: center;
+        }
+
+        #cue-intro h2 {
+            color: #fff;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        #cue-intro h2::after { display: none; }
+
+        #cue-intro p.sub {
+            color: var(--color-accent-orange);
+            font-size: 1.5rem;
+            font-family: var(--font-heading);
+            margin-bottom: 2rem;
+        }
+
+        #cue-intro .desc {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+        }
+
+        /* Section Specific: Features */
+        .feature-item {
+            text-align: center;
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-bottom: 5px solid var(--color-accent-orange);
+            transition: transform 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: #fff3e0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: var(--color-accent-orange);
+        }
+
+        /* Section Specific: Updates (Bleed Layout adaption) */
+        .update-box {
+            background-color: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .update-content {
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .update-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 400px;
+        }
+
+        /* Section Specific: Voices */
+        .voice-bubble {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px 20px 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .voice-main {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .voice-main p {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--color-primary);
+            line-height: 1.6;
+        }
+
+        /* Section Specific: Access */
+        .access-info p {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+        }
+
+        .access-info i {
+            color: var(--color-accent-orange);
+            width: 25px;
+            text-align: center;
+        }
+
+        /* =========================================
+           6. FOOTER
+           ========================================= */
+        footer {
+            background-color: var(--color-primary);
+            color: #fff;
+            padding: 60px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-brand h3 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: #d7ccc8; }
+        .footer-links a:hover { color: #fff; }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: #a1887f;
+        }
+
+        /* =========================================
+           7. RESPONSIVE DESIGN
+           ========================================= */
+        @media (max-width: 900px) {
+            :root {
+                --header-height: 60px;
+            }
+
+            .menu-toggle { display: block; }
+            
+            .main-nav {
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: #fff;
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+                transform: translateY(-150%);
+                transition: transform 0.3s ease-in-out;
+                z-index: 999;
+            }
+
+            .main-nav.active { transform: translateY(0); }
+
+            .main-nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .grid-2, .grid-3, .update-box {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title { font-size: 3rem; }
+            .section-title { font-size: 2rem; }
+            
+            #cue-intro h2 { font-size: 2.5rem; }
+            
+            .update-image { order: -1; }
+            .update-content { padding: 40px 20px; }
+            
+            .section-padding { padding: 60px 0; }
+        }
+
+        @media (max-width: 600px) {
+            .hero-title { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1.2rem; }
+            
+            .card, .feature-item { padding: 30px 20px; }
+            
+            .voice-main p { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="#hero">育つ会とおわ <span>CUE</span></a>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <nav class="main-nav" id="nav-menu">
+                <ul>
+                    <li><a href="#vision">CUEとは</a></li>
+                    <li><a href="#features">機能</a></li>
+                    <li><a href="#update">NEW</a></li>
+                    <li><a href="#voices">利用者の声</a></li>
+                    <li><a href="#access">アクセス</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container hero-content">
+            <!-- 修正: 3つの要素をグループ化し、背景スタイルを適用 -->
+            <div class="hero-text-bg">
+                <p class="hero-subtitle">十和の新しい公共ものがたり</p>
+                <h1 class="hero-title">CUEキュー。</h1>
+                <div class="hero-org">運営：育つ会とおわ</div>
+            </div>
+            <div class="scroll-down">Scroll Down <i class="fa-solid fa-chevron-down"></i></div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section id="vision" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Vision</h2>
+            <div class="grid-2">
+                <div>
+                    <p class="subtitle">「あったらいいな」を形にする</p>
+                    <p style="margin-bottom: 1.5em;">「育つ会とおわ」は、住民が主体となって「遊び、学び、育ち合っていく」ための環境作りを行っています。</p>
+                    <p>旧小鳩保育所を活用し、誰でも自由に集える「ちっちゃい複合施設」として、より良い未来を次世代に繋いでいくことを目的としています。</p>
+                </div>
+                <div class="rounded-image">
+                    <!-- Placeholder image for preview stability -->
+                    <img src="https://placehold.co/600x400/e6e6e6/888888?text=Community+Space" alt="図書館の様子">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Background/Problem Section (White BG) -->
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="grid-2">
+                <div class="card">
+                    <h3 class="subtitle"><i class="fa-solid fa-triangle-exclamation" style="color: var(--color-accent-orange);"></i> 地域の課題</h3>
+                    <ul class="check-list">
+                        <li>図書館・書店・遊具のある公園がない</li>
+                        <li>情報・体験の格差がある</li>
+                        <li>子どもたちが気軽に集える場所がない</li>
+                        <li>悪天候時に安心して過ごせる場所がない</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="color: var(--color-accent-green); font-family: var(--font-heading); font-size: 2rem; margin-bottom: 20px;">そこではじめました。</h3>
+                    <p>令和4年5月より、モデル事業として旧小鳩保育所（旧コバ）の活用を開始。</p>
+                    <p>ボランティアスタッフと行政が協働し、図書室・公園・多目的スペースの提供をスタートしました。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUE Intro (Full Width Color) -->
+    <section id="cue-intro" class="section-padding">
+        <div class="container">
+            <h2>CUE</h2>
+            <p class="sub">きっかけ・手がかり</p>
+            <div class="desc">
+                <p>英語で「きっかけ」「手がかり」という意味。<br>
+                図書やコミュニティによって、何かを始めるきっかけや、<br>
+                新しいモノを生み出す手がかりを得られる場所に。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">できること</h2>
+            <div class="grid-3">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-book-open"></i></div>
+                    <h3>図書室機能</h3>
+                    <p>町立・県立図書館と連携し、約2000冊の本を提供。リクエストや「どこでもミニ図書館」も。</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-tree"></i></div>
+                    <h3>公園機能</h3>
+                    <p>園庭とトイレを365日開放。地域の子どもたちの遊び場、遠足の休憩所として。</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-people-roof"></i></div>
+                    <h3>多目的機能</h3>
+                    <p>Wi-Fi完備。学習、コワーキング、会議、イベント、ちょっとしたおしゃべりまで自由に。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Update 2025 Section -->
+    <section id="update" class="section-padding">
+        <div class="container">
+            <div class="update-box">
+                <div class="update-content">
+                    <h2 style="font-family: var(--font-heading); font-size: 2rem; color: var(--color-primary); margin-bottom: 10px;">2025年、パワーアップ</h2>
+                    <p style="color: var(--color-accent-orange); font-weight: bold; margin-bottom: 30px;">委託事業への移行でサービス拡充！</p>
+                    <ul class="check-list">
+                        <li><strong>週5日オープンへ</strong><br><span style="font-size: 0.9em; color: #777;">火〜土曜日 10:00-18:00</span></li>
+                        <li><strong>蔵書数が大幅増</strong><br><span style="font-size: 0.9em; color: #777;">300冊 → 700冊 + 寄付本1500冊</span></li>
+                        <li><strong>新聞・雑誌コーナー新設</strong><br><span style="font-size: 0.9em; color: #777;">新聞5紙、雑誌15誌が閲覧可能に</span></li>
+                        <li><strong>専門的サポート開始</strong><br><span style="font-size: 0.9em; color: #777;">レファレンス（調査相談）サービスの導入</span></li>
+                    </ul>
+                </div>
+                <div class="update-image">
+                    <img src="https://placehold.co/600x800/fff3e0/e67e22?text=New+Bookshelf" alt="新しい本棚">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials (Voices) -->
+    <section id="voices" class="section-padding bg-white">
+        <div class="container">
+            <h2 class="section-title">利用者の声</h2>
+            <div class="voice-main">
+                <p>「ここがなかったら、子育てどうなっていたかな？<br>と思うことがよくあります。」</p>
+                <span style="color: #888;">—— 40代 女性</span>
+            </div>
+            <div class="grid-2">
+                <div class="voice-bubble">
+                    <p>「みんなで集まって勉強できる場所が他にない」</p>
+                    <div style="text-align: right; margin-top: 10px; font-size: 0.9em; color: #888;">(中学生)</div>
+                </div>
+                <div class="voice-bubble">
+                    <p>「疲れている時に行ってもよくて、長時間いてもいいところ」</p>
+                    <div style="text-align: right; margin-top: 10px; font-size: 0.9em; color: #888;">(30代 女性)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activity Gallery -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="section-title">広がる活動</h2>
+            <div class="grid-3">
+                <div class="rounded-image">
+                    <img src="https://placehold.co/400x300/e0e0e0/888?text=Art+Club" alt="美術部">
+                    <p class="text-center" style="padding: 10px; font-weight: bold;">旧小鳩美術部</p>
+                </div>
+                <div class="rounded-image">
+                    <img src="https://placehold.co/400x300/e0e0e0/888?text=Workshop" alt="ワークショップ">
+                    <p class="text-center" style="padding: 10px; font-weight: bold;">ワークショップ</p>
+                </div>
+                <div class="rounded-image">
+                    <img src="https://placehold.co/400x300/fff3e0/e67e22?text=Smartphone+Class" alt="スマホ教室">
+                    <p class="text-center" style="padding: 10px; font-weight: bold;">おたすけスマホ</p>
+                </div>
+            </div>
+            <p class="text-center" style="margin-top: 40px;">
+                これまでに計21回のイベントを実施し、のべ580人以上が参加。<br>
+                単なる図書館機能だけでなく、文化活動や交流の拠点となっています。
+            </p>
+        </div>
+    </section>
+
+    <!-- Access Section -->
+    <section id="access" class="section-padding bg-white">
+        <div class="container">
+            <h2 class="section-title">アクセス・開館情報</h2>
+            <div class="grid-2">
+                <div class="access-info">
+                    <h3 class="subtitle">CUE（旧小鳩保育所）</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> 〒786-0504 高知県高岡郡四万十町十川238-4</p>
+                    <p><i class="fa-solid fa-clock"></i> 10:00 - 18:00</p>
+                    <p><i class="fa-regular fa-calendar-check"></i> <strong>火曜日 〜 土曜日</strong></p>
+                    <p><i class="fa-solid fa-ban"></i> 日・月・祝日 休館</p>
+                    <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+                    <p><i class="fa-solid fa-car"></i> 駐車場あり</p>
+                    <p><i class="fa-solid fa-wifi"></i> Free Wi-Fi完備</p>
+                    <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                        ※岡田理容室さんと溝渕商店さんの間の道を入ってください。
+                    </p>
+                </div>
+                <div class="rounded-image" style="height: 300px;">
+                     <img src="https://placehold.co/600x400/e6e6e6/a3a3a3?text=Map+Placeholder" alt="地図">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>育つ会とおわ CUE</h3>
+                    <p>地域と未来を紡ぐ、みんなの居場所</p>
+                </div>
+                <div class="footer-links">
+                    <ul>
+                        <li><a href="#">ホーム</a></li>
+                        <li><a href="#vision">CUEとは</a></li>
+                        <li><a href="#access">お問い合わせ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Sodatsukai Toowa. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Script -->
+    <script>
+        const menuToggle = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.main-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
